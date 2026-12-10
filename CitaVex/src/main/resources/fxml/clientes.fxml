@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.citavex.ui.ClientesController"
+      spacing="18" styleClass="vista">
+
+    <!-- Columna izquierda: búsqueda y lista -->
+    <VBox spacing="12" prefWidth="330" styleClass="columna-lista">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Clientes" styleClass="titulo-pagina"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="+ Nuevo cliente" onAction="#nuevo" styleClass="boton-primario"/>
+        </HBox>
+        <TextField fx:id="buscarField" promptText="Buscar por nombre o teléfono…"/>
+        <ListView fx:id="lista" VBox.vgrow="ALWAYS" styleClass="lista-tarjetas"/>
+    </VBox>
+
+    <!-- Columna derecha: ficha e historial -->
+    <VBox spacing="14" HBox.hgrow="ALWAYS">
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label fx:id="cabecera" styleClass="titulo-pagina"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Guardar" onAction="#guardar" styleClass="boton-primario"/>
+        </HBox>
+
+        <HBox spacing="18" VBox.vgrow="ALWAYS">
+            <VBox spacing="10" prefWidth="380" styleClass="tarjeta">
+                <Label text="Ficha del cliente" styleClass="seccion"/>
+                <GridPane hgap="14" vgap="12" styleClass="formulario">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120" prefWidth="130"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Nombre" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="nombreField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Teléfono" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="telefonoField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Email" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="emailField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label fx:id="datoExtraLabel" text="Dato extra:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="datoExtraField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <Label text="Notas" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextArea fx:id="notasArea" prefRowCount="4" wrapText="true"
+                              GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+
+            <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="tarjeta">
+                <Label text="Historial de citas" styleClass="seccion"/>
+                <ListView fx:id="historial" VBox.vgrow="ALWAYS" styleClass="lista-tarjetas"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</HBox>

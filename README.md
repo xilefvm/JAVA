@@ -1,8 +1,8 @@
 # ☕ JAVA
 
-### Proyectos backend con Java y el ecosistema Spring
+### Proyectos de escritorio y backend con Java
 
-Colección de proyectos backend construidos con **Java** y **Spring Boot**. Cada proyecto vive en su propia carpeta, con dependencias, configuración y documentación independientes.
+Colección de proyectos en **Java**, desde aplicaciones de escritorio con JavaFX hasta proyectos backend con Spring Boot. Cada proyecto vive en su propia carpeta, con dependencias, configuración y documentación independientes.
 
 ---
 
@@ -26,7 +26,7 @@ Colección de proyectos backend construidos con **Java** y **Spring Boot**. Cada
 
 | Proyecto | Descripción | Estado |
 |----------|-------------|--------|
-| *Por publicar* | Se añadirán aquí con su descripción y enlace | 🚧 En preparación |
+| [CitaVex](./CitaVex/) | Agenda para pequeños negocios con JavaFX y SQLite. [Descargar instaladores](https://github.com/xilefvm/JAVA/releases/tag/citavex-v1.0.0). | ✅ Versión 1.0.0 |
 
 > Cada proyecto nuevo añade una fila a esta tabla con su nombre, una línea de descripción y su estado (🚧 en preparación, ✅ estable, 🗄️ archivado).
 
@@ -52,7 +52,7 @@ Cada proyecto declara sus versiones exactas en su `pom.xml`. Esta tabla es el st
 
 ## 🏗️ Arquitectura
 
-Los proyectos siguen una arquitectura por capas:
+Los proyectos backend siguen una arquitectura por capas:
 
 ```text
 Cliente HTTP
@@ -104,6 +104,8 @@ JAVA/
 ---
 
 ## ⚡ Inicio rápido
+
+Para CitaVex, consulta la [guía de instalación y desarrollo](./CitaVex/). Los comandos siguientes sirven como referencia para proyectos backend con Spring Boot.
 
 ```bash
 # 1. Clonar el repositorio

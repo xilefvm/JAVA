@@ -1,0 +1,736 @@
+/* =====================================================================
+   Citavex · sistema visual
+   Paleta: índigo como acento, pizarra para textos, estados con color propio.
+   Tamaños pensados para leer cómodo en portátiles de 13" a 15".
+   Las reglas de la barra lateral van con «.menu» delante para ganar a «.button».
+   ===================================================================== */
+
+/* ------------------------------------------------------------ base */
+
+.raiz {
+    -fx-background-color: #f5f7fb;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-text-fill: #0f172a;
+    -fx-focus-color: #6366f1;
+    -fx-faint-focus-color: #6366f125;
+}
+
+.contenido {
+    -fx-background-color: #f5f7fb;
+}
+
+.vista {
+    -fx-padding: 24 28 20 28;
+}
+
+.titulo-pagina {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.titulo-dialogo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.titulo-bienvenida {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.seccion {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.paso {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #475569;
+}
+
+.ayuda {
+    -fx-text-fill: #475569;
+    -fx-font-size: 13px;
+}
+
+.mensaje {
+    -fx-text-fill: #334155;
+}
+
+.scroll-limpio {
+    -fx-background-color: transparent;
+    -fx-background: #f5f7fb;
+}
+
+.scroll-limpio > .viewport {
+    -fx-background-color: #f5f7fb;
+}
+
+/* ------------------------------------------------------------ menú lateral */
+
+.menu {
+    -fx-background-color: #0f172a;
+    -fx-padding: 26 16 20 16;
+    -fx-min-width: 200px;
+}
+
+.marca {
+    -fx-padding: 0 0 24 8;
+}
+
+.marca-texto {
+    -fx-text-fill: white;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.marca-sub {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13px;
+}
+
+.menu .nav-item {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 15px;
+    -fx-alignment: center-left;
+    -fx-padding: 12 16;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+}
+
+.menu .nav-item:hover {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: white;
+}
+
+.menu .nav-item.nav-activo {
+    -fx-background-color: #312e81;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.menu-pie {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}
+
+/* Iconos del menú: trazos vectoriales que siguen el color del texto de cada opción. */
+.icono-menu {
+    -fx-fill: transparent;
+    -fx-stroke: #cbd5e1;
+    -fx-stroke-width: 1.7;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.menu .nav-item {
+    -fx-graphic-text-gap: 12;
+}
+
+.menu .nav-item:hover .icono-menu {
+    -fx-stroke: white;
+}
+
+.menu .nav-item.nav-activo .icono-menu {
+    -fx-stroke: #c7d2fe;
+}
+
+/* Versión compacta para ventanas estrechas: nombres cortos, más espacio para la agenda. */
+.menu.menu-compacto {
+    -fx-padding: 22 10 18 10;
+    -fx-min-width: 128px;
+}
+
+.menu-compacto .marca {
+    -fx-padding: 0 0 18 6;
+}
+
+.menu-compacto .marca-texto {
+    -fx-font-size: 26px;
+}
+
+.menu-compacto .menu .nav-item,
+.menu-compacto .nav-item {
+    -fx-font-size: 13px;
+    -fx-padding: 11 10;
+}
+
+/* ------------------------------------------------------------ tarjetas y listas */
+
+.tarjeta {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 14;
+    -fx-padding: 22;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.07), 14, 0, 0, 2);
+}
+
+.columna-lista {
+    -fx-background-color: transparent;
+}
+
+.lista-tarjetas,
+.lista-tarjetas .list-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.lista-tarjetas .list-cell {
+    -fx-padding: 12 14;
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+}
+
+.lista-tarjetas .list-cell:filled:hover {
+    -fx-background-color: #eef2f7;
+}
+
+.lista-tarjetas .list-cell:filled:selected {
+    -fx-background-color: #e0e7ff;
+    -fx-text-fill: #0f172a;
+}
+
+.fila-titulo {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.fila-sub {
+    -fx-font-size: 13px;
+    -fx-text-fill: #475569;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 12;
+    -fx-font-size: 14px;
+}
+
+.table-view .column-header {
+    -fx-background-color: #f8fafc;
+}
+
+.table-view .column-header .label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #e0e7ff;
+    -fx-text-fill: #0f172a;
+}
+
+.formulario .label {
+    -fx-text-fill: #1e293b;
+    -fx-font-weight: bold;
+}
+
+/* ------------------------------------------------------------ controles */
+
+.text-field,
+.text-area,
+.combo-box-base,
+.date-picker .text-field {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 8 11;
+    -fx-font-size: 14px;
+}
+
+.text-field:focused,
+.text-area:focused,
+.combo-box-base:focused {
+    -fx-border-color: #6366f1;
+    -fx-border-width: 1.5;
+}
+
+/* Texto de ayuda dentro de los campos: 4,76:1 sobre blanco (el color por defecto de JavaFX no llega a 3:1). */
+.text-field,
+.text-area,
+.combo-box-base {
+    -fx-prompt-text-fill: #64748b;
+}
+
+/* Foco visible con teclado: un anillo grueso, nunca solo un cambio sutil de color. */
+.bloque:focused {
+    -fx-border-color: #312e81 #312e81 #312e81 #312e81;
+    -fx-border-width: 2.5;
+    -fx-effect: dropshadow(gaussian, rgba(49, 46, 129, 0.45), 10, 0.3, 0, 0);
+}
+
+.chip:focused,
+.tarjeta-tipo:focused,
+.button:focused {
+    -fx-border-color: #312e81;
+    -fx-border-width: 2;
+}
+
+.text-area .content {
+    -fx-background-color: white;
+    -fx-background-radius: 9;
+}
+
+.combo-box-base .arrow-button .arrow {
+    -fx-background-color: #475569;
+}
+
+.check-box {
+    -fx-text-fill: #1e293b;
+    -fx-font-size: 14px;
+}
+
+.button {
+    -fx-background-color: white;
+    -fx-text-fill: #1e293b;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 8 15;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    /* Un botón nunca se encoge hasta mostrar «…»: conserva su texto completo. */
+}
+
+/* Textos de apoyo: tampoco se cortan cuando la ventana es estrecha. */
+.leyenda,
+.ayuda,
+.detalle-cita,
+.resumen-dia {
+}
+
+.button:hover {
+    -fx-background-color: #f1f5f9;
+}
+
+.button:pressed {
+    -fx-background-color: #e2e8f0;
+}
+
+.button:disabled {
+    -fx-opacity: 0.5;
+}
+
+.boton-primario {
+    -fx-background-color: linear-gradient(to bottom, #6366f1, #4f46e5);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(79, 70, 229, 0.30), 8, 0, 0, 2);
+}
+
+.boton-primario:hover {
+    -fx-background-color: linear-gradient(to bottom, #5458f0, #4338ca);
+}
+
+.boton-primario:disabled {
+    -fx-opacity: 0.45;
+}
+
+.boton-grande {
+    -fx-font-size: 15px;
+    -fx-padding: 11 22;
+}
+
+.boton-suave {
+    -fx-background-color: #eef2ff;
+    -fx-text-fill: #3730a3;
+    -fx-border-color: transparent;
+    -fx-font-weight: bold;
+}
+
+.boton-suave:hover {
+    -fx-background-color: #e0e7ff;
+}
+
+.boton-peligro {
+    -fx-background-color: #fff1f2;
+    -fx-text-fill: #be123c;
+    -fx-border-color: #fecdd3;
+}
+
+.boton-peligro:hover {
+    -fx-background-color: #ffe4e6;
+}
+
+.boton-nav {
+    -fx-min-width: 44px;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.boton-nav-hoy {
+    -fx-min-width: 70px;
+    -fx-font-size: 14px;
+}
+
+.grupo-navegacion {
+    -fx-spacing: 6;
+}
+
+/* ------------------------------------------------------------ cabecera de agenda */
+
+.barra-filtros {
+    -fx-spacing: 10;
+}
+
+.leyenda {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.leyenda-programada { -fx-text-fill: #1d4ed8; }
+.leyenda-confirmada { -fx-text-fill: #047857; }
+.leyenda-completada { -fx-text-fill: #475569; }
+.leyenda-cancelada  { -fx-text-fill: #be123c; }
+
+.barra-accion {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 14;
+    -fx-padding: 12 16;
+    -fx-spacing: 8;
+    -fx-alignment: center-left;
+}
+
+.detalle-cita {
+    -fx-font-size: 14px;
+    -fx-text-fill: #1e293b;
+}
+
+/* ------------------------------------------------------------ línea de tiempo */
+
+.lienzo-agenda {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 14;
+}
+
+.linea-tiempo {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.linea-tiempo > .viewport {
+    -fx-background-color: white;
+}
+
+.cabecera-recurso {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: transparent #e2e8f0 #e2e8f0 transparent;
+    -fx-border-width: 0 1 1 0;
+}
+
+.cabecera-nombre {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.cabecera-tipo {
+    -fx-font-size: 12px;
+    -fx-text-fill: #475569;
+}
+
+.hora {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #475569;
+}
+
+.linea-hora {
+    -fx-background-color: #cbd5e1;
+}
+
+.linea-media-hora {
+    -fx-background-color: #eef2f7;
+}
+
+.linea-ahora {
+    -fx-background-color: #ef4444;
+}
+
+.capa-huecos {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+
+.bloque {
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-border-width: 0 0 0 4;
+    -fx-cursor: hand;
+    -fx-background-color: #eff6ff;
+    -fx-border-color: transparent transparent transparent #3b82f6;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.07), 4, 0, 0, 1);
+}
+
+.bloque:hover {
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.18), 10, 0, 0, 3);
+}
+
+.bloque-programada {
+    -fx-background-color: #eff6ff;
+    -fx-border-color: transparent transparent transparent #3b82f6;
+}
+
+.bloque-confirmada {
+    -fx-background-color: #ecfdf5;
+    -fx-border-color: transparent transparent transparent #10b981;
+}
+
+.bloque-completada {
+    -fx-background-color: #f1f5f9;
+    -fx-border-color: transparent transparent transparent #64748b;
+}
+
+.bloque-cancelada {
+    -fx-background-color: #fff1f2;
+    -fx-border-color: transparent transparent transparent #f43f5e;
+    -fx-opacity: 0.8;
+}
+
+.bloque-no-asistio {
+    -fx-background-color: #fffbeb;
+    -fx-border-color: transparent transparent transparent #f59e0b;
+}
+
+.bloque-seleccionado {
+    -fx-border-color: #4f46e5 #4f46e5 #4f46e5 #4f46e5;
+    -fx-border-width: 2;
+    -fx-background-color: #eef2ff;
+    -fx-effect: dropshadow(gaussian, rgba(79, 70, 229, 0.35), 12, 0.2, 0, 2);
+}
+
+.bloque-titulo {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.bloque-cancelada .bloque-titulo,
+.bloque-no-asistio .bloque-titulo {
+    -fx-strikethrough: true;
+}
+
+.bloque-detalle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #334155;
+}
+
+.vacio {
+    -fx-font-size: 15px;
+    -fx-text-fill: #334155;
+    -fx-background-color: rgba(255, 255, 255, 0.95);
+    -fx-background-radius: 12;
+    -fx-padding: 20 26;
+    -fx-text-alignment: center;
+}
+
+/* ------------------------------------------------------------ diálogos y alertas */
+
+.dialogo-cita {
+    -fx-background-color: white;
+    -fx-padding: 24;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-text-fill: #0f172a;
+}
+
+.dialogo-cita .content {
+    -fx-background-color: white;
+}
+
+.dialogo-cita .header-panel {
+    -fx-background-color: white;
+}
+
+.dialogo-cita .header-panel .label {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.dialogo-cita .button-bar .container {
+    -fx-background-color: white;
+}
+
+.dialogo-cita .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+}
+
+.dialogo-cita .list-cell {
+    -fx-padding: 8 10;
+    -fx-background-color: white;
+}
+
+.dialogo-cita .list-cell:filled:selected {
+    -fx-background-color: #e0e7ff;
+}
+
+.chip {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 15;
+    -fx-text-fill: #1e293b;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+}
+
+.chip:hover {
+    -fx-background-color: #f8fafc;
+}
+
+.chip:selected {
+    -fx-background-color: #e0e7ff;
+    -fx-border-color: #6366f1;
+    -fx-border-width: 1.5;
+    -fx-text-fill: #312e81;
+    -fx-font-weight: bold;
+}
+
+.chip-hora {
+    -fx-padding: 8 14;
+    -fx-font-weight: bold;
+}
+
+.tarjeta-tipo {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 18 20;
+    -fx-text-fill: #0f172a;
+    -fx-alignment: center-left;
+    -fx-font-size: 15px;
+    -fx-cursor: hand;
+}
+
+.tarjeta-tipo:hover {
+    -fx-background-color: #f8fafc;
+}
+
+.tarjeta-tipo:selected {
+    -fx-background-color: #eef2ff;
+    -fx-border-color: #6366f1;
+    -fx-border-width: 2;
+    -fx-font-weight: bold;
+}
+
+.resumen {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 12;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 12;
+    -fx-padding: 14 16;
+    -fx-font-size: 14px;
+    -fx-text-fill: #0f172a;
+}
+
+.cliente-fijo {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.cliente-elegido {
+    -fx-text-fill: #3730a3;
+    -fx-font-weight: bold;
+}
+
+.alta-cliente {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 12;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 12;
+    -fx-padding: 12;
+}
+
+.aviso-vacio {
+    -fx-text-fill: #78350f;
+    -fx-background-color: #fef3c7;
+    -fx-background-radius: 10;
+    -fx-padding: 12 14;
+    -fx-font-size: 14px;
+}
+
+/* ------------------------------------------------------------ avisos flotantes */
+
+/* Pestañas con la identidad de la marca (catálogo, etc.) */
+.pestanas > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 10 20;
+    -fx-background-radius: 10 10 0 0;
+}
+
+.pestanas > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: #475569;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.pestanas > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: white;
+}
+
+.pestanas > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: #312e81;
+}
+
+.pestanas > .tab-header-area {
+    -fx-background-color: transparent;
+    -fx-padding: 0 0 0 4;
+}
+
+.pestanas > .tab-content-area {
+    -fx-background-color: white;
+    -fx-background-radius: 0 14 14 14;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 0 14 14 14;
+}
+
+.toast {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: white;
+    -fx-padding: 13 24;
+    -fx-background-radius: 999;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.30), 16, 0.2, 0, 4);
+}
+
+.toast-ok {
+    -fx-background-color: #047857;
+}
+
+.toast-info {
+    -fx-background-color: #1e293b;
+}
+
+.tooltip {
+    -fx-font-size: 13px;
+}

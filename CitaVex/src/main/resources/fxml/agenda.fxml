@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.citavex.ui.AgendaController"
+      spacing="12" styleClass="vista">
+
+    <!-- Cabecera: día, resumen y navegación. Cabe en 1200 px sin recortes. -->
+    <HBox alignment="CENTER_LEFT" spacing="14">
+        <VBox spacing="2">
+            <Label fx:id="tituloDia" styleClass="titulo-pagina"/>
+            <Label fx:id="resumenDia" styleClass="ayuda"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox styleClass="grupo-navegacion" alignment="CENTER">
+            <Button text="‹" onAction="#diaAnterior" styleClass="boton-nav"/>
+            <Button text="Hoy" onAction="#hoy">
+                <styleClass><String fx:value="boton-nav"/><String fx:value="boton-nav-hoy"/></styleClass>
+            </Button>
+            <Button text="›" onAction="#diaSiguiente" styleClass="boton-nav"/>
+        </HBox>
+        <Button text="+  Nueva cita" onAction="#nuevaCita">
+            <styleClass><String fx:value="boton-primario"/><String fx:value="boton-grande"/></styleClass>
+        </Button>
+    </HBox>
+
+    <!-- Filtros y leyenda de colores -->
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="barra-filtros">
+        <TextField fx:id="textoFiltro" promptText="Buscar cliente…" prefWidth="190"/>
+        <ComboBox fx:id="estadoFiltro" promptText="Estado" prefWidth="150"/>
+        <ComboBox fx:id="recursoFiltro" promptText="Profesional" prefWidth="180"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="● Programada"><styleClass><String fx:value="leyenda"/><String fx:value="leyenda-programada"/></styleClass></Label>
+        <Label text="● Confirmada"><styleClass><String fx:value="leyenda"/><String fx:value="leyenda-confirmada"/></styleClass></Label>
+        <Label text="● Completada"><styleClass><String fx:value="leyenda"/><String fx:value="leyenda-completada"/></styleClass></Label>
+        <Label text="● Cancelada"><styleClass><String fx:value="leyenda"/><String fx:value="leyenda-cancelada"/></styleClass></Label>
+    </HBox>
+
+    <!-- Línea de tiempo (la crea el controlador dentro de este contenedor) -->
+    <StackPane fx:id="contenedorLinea" VBox.vgrow="ALWAYS" styleClass="lienzo-agenda">
+        <Label fx:id="vacioLabel" styleClass="vacio" wrapText="true" maxWidth="420"/>
+    </StackPane>
+
+    <!-- Barra de acciones sobre la cita seleccionada -->
+    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="barra-accion">
+        <Label fx:id="detalleLabel" styleClass="detalle-cita"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnConfirmar" text="Confirmar" onAction="#confirmar" disable="true"/>
+        <Button fx:id="btnCompletar" text="Completar" onAction="#completar" disable="true"/>
+        <Button fx:id="btnNoAsistio" text="No asistió" onAction="#noAsistio" disable="true"/>
+        <Button fx:id="btnReprogramar" text="Reprogramar" onAction="#reprogramarSeleccion" disable="true"/>
+        <Button fx:id="btnCancelar" text="Cancelar cita" onAction="#cancelar" disable="true"
+                styleClass="boton-peligro"/>
+    </HBox>
+</VBox>

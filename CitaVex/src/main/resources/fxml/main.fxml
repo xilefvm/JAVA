@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:id="raiz"
+           fx:controller="com.citavex.ui.MainController"
+           styleClass="raiz">
+    <BorderPane>
+        <left>
+            <VBox fx:id="menu" styleClass="menu" prefWidth="200" spacing="6">
+                <VBox styleClass="marca" spacing="2">
+                    <Label fx:id="marcaTexto" text="Citavex" styleClass="marca-texto"/>
+                    <Label fx:id="marcaSub" text="Tu agenda, sin complicaciones" styleClass="marca-sub" wrapText="true"/>
+                </VBox>
+                <Button fx:id="navAgenda" text="Agenda" onAction="#irAAgenda" styleClass="nav-item" maxWidth="Infinity"/>
+                <Button fx:id="navClientes" text="Clientes" onAction="#irAClientes" styleClass="nav-item" maxWidth="Infinity"/>
+                <Button fx:id="navCatalogo" text="Catálogo" onAction="#irACatalogo" styleClass="nav-item" maxWidth="Infinity"/>
+                <Button fx:id="navAjustes" text="Ajustes" onAction="#irAAjustes" styleClass="nav-item" maxWidth="Infinity"/>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Label fx:id="fechaLabel" styleClass="menu-pie" wrapText="true"/>
+                <Label fx:id="atajosLabel" text="Ctrl + N: nueva cita · Ctrl + 1–4: secciones" styleClass="menu-pie" wrapText="true"/>
+            </VBox>
+        </left>
+        <center>
+            <StackPane fx:id="contenido" styleClass="contenido"/>
+        </center>
+    </BorderPane>
+</StackPane>

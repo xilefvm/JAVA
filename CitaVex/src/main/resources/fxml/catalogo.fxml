@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.citavex.ui.CatalogoController"
+      spacing="16" styleClass="vista">
+
+    <Label text="Servicios y equipo" styleClass="titulo-pagina"/>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="pestanas" VBox.vgrow="ALWAYS">
+
+        <!-- Servicios: lo que ofreces y cuánto ocupa cada cita -->
+        <Tab text="Servicios">
+            <HBox spacing="20" styleClass="vista">
+                <VBox spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="Lo que ofreces. La duración decide cuánto ocupa cada cita en la agenda."
+                           styleClass="ayuda" wrapText="true"/>
+                    <TableView fx:id="tablaServicios" VBox.vgrow="ALWAYS" styleClass="lista-tarjetas">
+                        <placeholder>
+                            <Label text="Aún no tienes servicios. Crea el primero en el formulario de la derecha."/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+
+                <VBox spacing="14" prefWidth="380" styleClass="tarjeta">
+                    <Label fx:id="sCabecera" styleClass="seccion"/>
+                    <GridPane hgap="14" vgap="12" styleClass="formulario">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="130" prefWidth="140"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Nombre" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="sNombre" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Duración (min)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="sDuracion" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Precio (€)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="sPrecio" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <Label text="Categoría" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="sCategoria" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        <Label text="Visible al agendar" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <CheckBox fx:id="sActivo" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    </GridPane>
+                    <HBox spacing="10">
+                        <Button text="Guardar servicio" onAction="#guardarServicio" styleClass="boton-primario"/>
+                        <Button text="Nuevo" onAction="#nuevoServicio"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </Tab>
+
+        <!-- Profesionales y puestos: quién atiende o dónde -->
+        <Tab text="Profesionales y puestos">
+            <HBox spacing="20" styleClass="vista">
+                <VBox spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="Quién atiende o dónde: profesionales, boxes o sillones."
+                           styleClass="ayuda" wrapText="true"/>
+                    <TableView fx:id="tablaRecursos" VBox.vgrow="ALWAYS" styleClass="lista-tarjetas">
+                        <placeholder>
+                            <Label text="Aún no tienes profesionales ni puestos."/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+
+                <VBox spacing="14" prefWidth="380" styleClass="tarjeta">
+                    <Label fx:id="rCabecera" styleClass="seccion"/>
+                    <GridPane hgap="14" vgap="12" styleClass="formulario">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="130" prefWidth="140"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Nombre" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="rNombre" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Tipo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="rTipo" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Disponible" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <CheckBox fx:id="rActivo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    </GridPane>
+                    <HBox spacing="10">
+                        <Button text="Guardar" onAction="#guardarRecurso" styleClass="boton-primario"/>
+                        <Button text="Nuevo" onAction="#nuevoRecurso"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </Tab>
+    </TabPane>
+</VBox>

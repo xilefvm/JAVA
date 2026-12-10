@@ -1,0 +1,32 @@
+/target/
+
+# IDE y archivos del sistema
+/.idea/
+/.vscode/
+/.settings/
+/.classpath
+/.project
+*.iml
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Configuración local y datos de negocio
+.env
+.env.*
+!.env.example
+/.citavex/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.activa
+*.activa.*
+*.cvx
+
+# Instaladores y registros generados
+*.msi
+*.deb
+*.log

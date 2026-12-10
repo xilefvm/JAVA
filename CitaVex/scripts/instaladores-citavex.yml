@@ -1,0 +1,63 @@
+name: Instaladores de CitaVex
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  empaquetar:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2025
+            artefacto: CitaVex-Windows-x64
+            extension: msi
+          - runner: ubuntu-24.04
+            artefacto: CitaVex-Linux-x64
+            extension: deb
+    defaults:
+      run:
+        working-directory: CitaVex
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: oracle
+          java-version: '27'
+          cache: maven
+
+      - name: Preparar WiX
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'wix314-binaries.zip'
+          $wix = Join-Path $env:RUNNER_TEMP 'wix314'
+          Invoke-WebRequest 'https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip' -OutFile $zip
+          Expand-Archive -LiteralPath $zip -DestinationPath $wix
+          $wix | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Generar MSI
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/empaquetar-windows.ps1 -SinPruebas
+
+      - name: Preparar herramientas para DEB
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fakeroot libgtk-3-0t64
+
+      - name: Generar DEB
+        if: runner.os == 'Linux'
+        shell: bash
+        run: bash scripts/empaquetar-linux.sh --sin-pruebas
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artefacto }}
+          path: CitaVex/target/distribucion/*.${{ matrix.extension }}
+          if-no-files-found: error

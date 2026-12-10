@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.citavex.ui.ConfiguracionController"
+            fitToWidth="true" styleClass="scroll-limpio">
+    <VBox spacing="18" styleClass="vista" maxWidth="720">
+        <Label text="Ajustes del negocio" styleClass="titulo-pagina"/>
+        <Label text="Todo esto se puede cambiar en cualquier momento." styleClass="ayuda"/>
+
+        <VBox spacing="14" styleClass="tarjeta">
+            <Label text="Tu negocio" styleClass="seccion"/>
+            <GridPane hgap="14" vgap="12" styleClass="formulario">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="220" prefWidth="240"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Tipo de negocio" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="tipoNegocio" prefWidth="300" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Dato específico de cliente" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="etiquetaField" promptText="Ej.: Matrícula, Mascota, Historial"
+                           prefWidth="300" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+            <Label styleClass="ayuda" wrapText="true"
+                   text="Aparece en la ficha de cada cliente, con el nombre que elijas aquí."/>
+        </VBox>
+
+        <VBox spacing="14" styleClass="tarjeta">
+            <Label text="Horario de atención" styleClass="seccion"/>
+            <Label text="Marca los días que abres y su horario. Los días cerrados no ofrecen huecos."
+                   styleClass="ayuda" wrapText="true"/>
+            <VBox fx:id="horarioBox" spacing="6"/>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="Guardar ajustes" onAction="#guardar" styleClass="boton-primario"/>
+            <Label fx:id="resumenLabel" styleClass="ayuda"/>
+        </HBox>
+
+        <VBox spacing="12" styleClass="tarjeta">
+            <Label text="Datos y ayuda" styleClass="seccion"/>
+            <HBox spacing="10">
+                <Button text="Cargar ejemplos de mi tipo de negocio" onAction="#cargarEjemplos"/>
+            </HBox>
+            <Label text="Los ejemplos solo se cargan si todavía no tienes servicios ni profesionales."
+                   styleClass="ayuda" wrapText="true"/>
+            <HBox spacing="10">
+                <Button text="Crear copia cifrada" onAction="#crearCopia"/>
+                <Button text="Recuperar copia" onAction="#recuperarCopia"/>
+            </HBox>
+            <Label text="Guarda una copia con contraseña o recupera tus datos para el siguiente inicio."
+                   styleClass="ayuda" wrapText="true"/>
+        </VBox>
+    </VBox>
+</ScrollPane>
