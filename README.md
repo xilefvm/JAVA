@@ -1,30 +1,38 @@
-# ☕ JAVA
+# ![JAVA · Aplicaciones de escritorio y servicios backend](docs/portada-java.png)
 
-**Colección de proyectos Java sin frontend web independiente.** Cada proyecto tiene su propia carpeta, configuración y documentación.
+Colección de **proyectos Java sin frontend web independiente**. Cada proyecto reúne su código, configuración e instrucciones en una carpeta propia.
 
-[Proyectos](#proyectos) · [Tecnologías](#tecnologías) · [Cómo empezar](#cómo-empezar)
+## Catálogo de proyectos
 
-## Proyectos
+| Proyecto | Categoría | Tecnología | Estado |
+| :--- | :--- | :--- | :--- |
+| **[CitaVex](CitaVex/)** | Escritorio | JavaFX | 🟢 Disponible |
 
-| Proyecto | Categoría | Estado |
-| --- | --- | --- |
-| [CitaVex](CitaVex/) | Escritorio | Disponible |
+## Tecnologías de referencia
 
-## Tecnologías
-
-| Área | Referencias |
-| --- | --- |
-| Escritorio | JavaFX |
-| Backend y API | Spring Boot |
-| Compilación y pruebas | Maven o Gradle · JUnit |
+<table>
+  <tr>
+    <td width="33%"><strong>🖥️ Escritorio</strong><br>JavaFX para aplicaciones de escritorio.</td>
+    <td width="33%"><strong>⚙️ Backend</strong><br>Spring Boot para servicios y API.</td>
+    <td width="33%"><strong>🧪 Compilación y pruebas</strong><br>Maven o Gradle para compilar y JUnit para probar.</td>
+  </tr>
+</table>
 
 ## Cómo empezar
 
-1. Abre un proyecto desde el catálogo.
-2. Consulta su README para conocer la versión de Java, la configuración y los comandos de ejecución y pruebas.
-3. Si buscas una versión lista para instalar, revisa las [publicaciones del repositorio](https://github.com/xilefvm/JAVA/releases).
+**Para usar un proyecto**, abre su ficha en el catálogo. Allí encontrarás sus requisitos, instalación y comandos. Los instaladores disponibles también se reúnen en [GitHub Releases](https://github.com/xilefvm/JAVA/releases).
 
-Para contribuir, abre un pull request con un resumen del cambio y las instrucciones para verificarlo.
+<details>
+<summary>Obtener el código y contribuir</summary>
+
+```bash
+git clone https://github.com/xilefvm/JAVA.git
+cd JAVA
+```
+
+Entra en la carpeta del proyecto que quieras modificar y sigue sus instrucciones de compilación y pruebas. Si abres un pull request, añade un resumen del cambio y los pasos para comprobarlo.
+
+</details>
 
 ---
 
