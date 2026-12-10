@@ -2,37 +2,53 @@
 
 <h1>CitaVex</h1>
 
-<p><strong>Agenda de citas para pequeños negocios</strong></p>
+<p><strong>Tu agenda, tus clientes y tu equipo en una sola aplicación de escritorio.</strong></p>
 
 <p>Organiza el día por profesional o puesto, encuentra huecos para cada servicio y consulta el historial de cada cliente.</p>
 
 <p>
-  <a href="https://github.com/xilefvm/JAVA/releases/download/citavex-v1.0.0/CitaVex-1.0.0.msi"><strong>Descargar para Windows</strong></a>
-  ·
-  <a href="https://github.com/xilefvm/JAVA/releases/download/citavex-v1.0.0/citavex_1.0.0_amd64.deb"><strong>Descargar para Linux</strong></a>
+  <a href="https://github.com/xilefvm/JAVA/releases/download/citavex-v1.0.0/CitaVex-1.0.0.msi"><img alt="Descargar para Windows x64, MSI" src="https://img.shields.io/badge/Windows_x64-Descargar_MSI-3730A3?style=for-the-badge"></a>
+  <a href="https://github.com/xilefvm/JAVA/releases/download/citavex-v1.0.0/citavex_1.0.0_amd64.deb"><img alt="Descargar para Linux x64, DEB" src="https://img.shields.io/badge/Linux_x64-Descargar_DEB-0F766E?style=for-the-badge"></a>
 </p>
 
-<p>Versión 1.0.0 · Windows y Linux x64 · Java incluido · SQLite local</p>
+<p><a href="https://github.com/xilefvm/JAVA/releases/tag/citavex-v1.0.0">Versión 1.0.0 y sumas SHA-256</a> · Java incluido · SQLite local</p>
+
+<p><a href="#instalar-citavex">Instalación</a> · <a href="#primer-uso">Primer uso</a> · <a href="#guía-de-la-agenda">Agenda</a> · <a href="#datos-y-copias-de-seguridad">Copias y recuperación</a> · <a href="#desarrollo">Desarrollo</a></p>
 
 </div>
 
-![Agenda diaria de CitaVex con citas de ejemplo y columnas por profesional](docs/imagenes/agenda.png)
+<p align="center">
+  <img src="docs/imagenes/agenda.png" width="1000" alt="Agenda diaria de CitaVex con una cita de ejemplo y columnas por profesional o puesto">
+  <br>
+  <em>Agenda diaria de un negocio de ejemplo. Cada columna corresponde a un profesional o puesto.</em>
+</p>
 
-[Instalación](#instalar-citavex) · [Primer uso](#primer-uso) · [Agenda](#guía-de-la-agenda) · [Copias y recuperación](#datos-y-copias-de-seguridad) · [Desarrollo](#desarrollo)
-
-## Qué puedes hacer
+## Un vistazo a CitaVex
 
 - **Agenda.** Planifica por profesional, box o sillón. CitaVex propone horas libres según la duración del servicio y comprueba los solapes al guardar.
 - **Clientes.** Guarda los datos de contacto y consulta el historial de citas. Personaliza el campo adicional según tu actividad, como **Matrícula** para un taller.
 - **Catálogo.** Define qué servicios ofreces, cuánto duran, quién los realiza y qué puestos están disponibles.
 - **Datos.** Trabaja con una base local en un solo equipo. Crea una copia cifrada desde Ajustes y recupérala desde la misma pantalla.
 
+<table>
+  <tr>
+    <td width="50%"><img src="docs/imagenes/clientes.png" alt="Listado, ficha e historial de un cliente de ejemplo"></td>
+    <td width="50%"><img src="docs/imagenes/catalogo.png" alt="Catálogo con servicios de ejemplo, duración, precio y disponibilidad"></td>
+  </tr>
+  <tr>
+    <td><strong>Clientes</strong><br>Ficha e historial junto al buscador.</td>
+    <td><strong>Catálogo</strong><br>Servicios, profesionales y puestos.</td>
+  </tr>
+</table>
+
 ## Instalar CitaVex
 
-Cada paquete incluye su propio entorno Java. Descarga el archivo correspondiente desde la [publicación de CitaVex 1.0.0](https://github.com/xilefvm/JAVA/releases/tag/citavex-v1.0.0).
+Cada instalador incluye el entorno Java que necesita CitaVex. Puedes usarlo en un equipo con Windows o Linux x64 aunque nunca hayas instalado Java.
 
-- **Windows x64.** Abre el `.msi`, sigue el asistente y busca **CitaVex** en Inicio. La instalación es por usuario.
-- **Linux x64 con Debian o Ubuntu.** Abre el `.deb` con el instalador de paquetes de tu sistema o usa `sudo apt install ./archivo.deb` con el nombre del archivo descargado.
+| Sistema | Instalador | Cómo abrirlo |
+| --- | --- | --- |
+| Windows x64 | [`CitaVex-1.0.0.msi`](https://github.com/xilefvm/JAVA/releases/download/citavex-v1.0.0/CitaVex-1.0.0.msi) | Sigue el asistente y abre **CitaVex** desde Inicio. La instalación es por usuario. |
+| Linux x64 | [`citavex_1.0.0_amd64.deb`](https://github.com/xilefvm/JAVA/releases/download/citavex-v1.0.0/citavex_1.0.0_amd64.deb) | Usa el instalador de paquetes de tu sistema o ejecuta `sudo apt install ./citavex_1.0.0_amd64.deb` desde la carpeta de descarga. Paquete verificado en Ubuntu 24.04. |
 
 Si ya usabas CitaVex con la misma cuenta del sistema, seguirá abriendo los datos de la carpeta `.citavex` de tu perfil. Si lo abres por primera vez, completa el asistente de bienvenida.
 
@@ -89,11 +105,22 @@ El asistente se muestra una vez por base de datos. Al pulsar **Empezar** o cerra
 2. Selecciona el cliente, el servicio y el profesional o puesto. Revisa la fecha y elige una hora libre en **Mañana** o **Tarde**.
 3. Añade notas si necesitas recordar el motivo de la visita o alguna preferencia y confirma la reserva.
 
-CitaVex calcula la hora de fin sumando la duración del servicio al inicio. Sugiere comienzos en pasos de 15 minutos y comprueba que la cita completa quepa dentro del horario de apertura y que el recurso esté libre. Por ejemplo, para un servicio de 45 minutos con cierre a las 18:00, el último inicio posible es a las 17:15 si ese intervalo está libre.
+CitaVex calcula la hora de fin a partir de la duración del servicio. El selector sugiere inicios en pasos de 15 minutos dentro del horario de apertura. Por ejemplo, para un servicio de 45 minutos con cierre a las 18:00, el último inicio sugerido es a las 17:15 si el recurso está libre. Al guardar se vuelve a comprobar que el recurso no tenga otra cita solapada.
 
 La vista diaria permite buscar por cliente y filtrar por estado o profesional. Usa **Hoy** para regresar a la fecha actual.
 
 ### Mover, confirmar o cerrar una cita
+
+```mermaid
+flowchart LR
+    P[Programada] --> C[Confirmada]
+    P --> F[Completada]
+    C --> F
+    P --> X[Cancelada]
+    C --> X
+    P --> A[No asistió]
+    C --> A
+```
 
 - **Reprogramar.** Haz doble clic sobre el bloque de la cita o selecciónalo y pulsa **Reprogramar**. Elige el nuevo hueco y guarda.
 - **Confirmar.** Selecciona una cita programada y pulsa **Confirmar** cuando el cliente haya confirmado su asistencia.
@@ -112,7 +139,14 @@ La vista diaria permite buscar por cliente y filtrar por estado o profesional. U
 
 ## Datos y copias de seguridad
 
-En Windows, el archivo predeterminado es `%USERPROFILE%\.citavex\citavex.db`. CitaVex crea la carpeta y el esquema al arrancar. Ese archivo reúne las citas, clientes, catálogo, horario y estado de la bienvenida. Cada perfil de Windows tiene su propia ruta predeterminada.
+![Ajustes de CitaVex con el horario de apertura y las opciones de copia cifrada](docs/imagenes/ajustes.png)
+
+| Sistema | Ruta predeterminada |
+| --- | --- |
+| Windows | `%USERPROFILE%\.citavex\citavex.db` |
+| Linux | `~/.citavex/citavex.db` |
+
+Cada perfil del sistema tiene su propia base. El archivo reúne las citas, clientes, catálogo, horario y estado de la bienvenida.
 
 ### Guardar una copia cifrada
 
@@ -135,6 +169,13 @@ Si necesitas volver manualmente a la base original, cierra CitaVex y renombra `c
 Si ejecutas la aplicación desde un IDE, puedes indicar un archivo de pruebas con la opción de JVM `-Dcitavex.db=C:/ruta/citavex-pruebas.db`. Si ese archivo es nuevo, aparecerá el asistente de bienvenida. La aplicación está configurada para trabajar con SQLite local en un solo equipo. Cada equipo que arranque con su propia base tendrá sus propios datos.
 
 ## Desarrollo
+
+```mermaid
+flowchart LR
+    I[JavaFX · FXML · CSS] --> S[Servicios y modelo]
+    S --> R[Repositorios JDBC]
+    R --> D[(SQLite)]
+```
 
 ### Estructura del proyecto
 
@@ -164,6 +205,8 @@ mvn package
 | Escenarios Cucumber en HTML | `target/informe-bdd/index.html` |
 | Cobertura JaCoCo | `target/site/jacoco/index.html` |
 | Capturas de la agenda, formularios y bienvenida | `target/capturas/` |
+
+La suite de la versión **1.0.0** superó **60 pruebas en Windows** y **60 en Ubuntu**. Entre otros casos, cubre los solapes de citas, la persistencia tras reiniciar y la recuperación de copias cifradas.
 
 ### Generar los instaladores
 
