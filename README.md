@@ -1,186 +1,67 @@
 # ☕ JAVA
 
-### Proyectos de escritorio y backend con Java
+Colección de proyectos escritos en Java. Aquí tienen cabida las **aplicaciones de escritorio con JavaFX**, los **servicios y API con Spring Boot** y las **herramientas de línea de comandos**. El repositorio reúne proyectos Java sin un frontend web independiente.
 
-Colección de proyectos en **Java**, desde aplicaciones de escritorio con JavaFX hasta proyectos backend con Spring Boot. Cada proyecto vive en su propia carpeta, con dependencias, configuración y documentación independientes.
+Cada proyecto vive en su propia carpeta y documenta sus requisitos, configuración y forma de ejecución.
 
----
+[Proyectos](#proyectos) · [Ejecutar desde el código](#ejecutar-desde-el-código) · [Estructura](#estructura) · [Contribuir](#contribuir)
 
-## 📌 Índice
+## Proyectos
 
-- [Proyectos](#-proyectos)
-- [Stack de referencia](#-stack-de-referencia)
-- [Arquitectura](#-arquitectura)
-- [Estructura del repositorio](#-estructura-del-repositorio)
-- [Requisitos](#-requisitos)
-- [Inicio rápido](#-inicio-rápido)
-- [Configuración](#-configuración)
-- [Calidad y pruebas](#-calidad-y-pruebas)
-- [Convenciones](#-convenciones)
-- [Contribuir](#-contribuir)
-- [Licencia](#-licencia)
+### CitaVex · Agenda de escritorio
 
----
+Agenda para pequeños negocios con clientes, servicios, profesionales y puestos. Permite reservar y reprogramar citas, consultar el historial de cada cliente y recuperar copias cifradas. Usa **JavaFX** para la interfaz y **SQLite** para guardar los datos en el equipo.
 
-## 🧭 Proyectos
+[![Agenda de CitaVex con citas de ejemplo y columnas por profesional](CitaVex/docs/imagenes/agenda.png)](CitaVex/README.md)
 
-| Proyecto | Descripción | Estado |
-|----------|-------------|--------|
-| [CitaVex](./CitaVex/) | Agenda para pequeños negocios con JavaFX y SQLite. [Descargar instaladores](https://github.com/xilefvm/JAVA/releases/tag/citavex-v1.0.0). | ✅ Versión 1.0.0 |
+**Versión 1.0.0.** Los instaladores incluyen Java.
 
-> Cada proyecto nuevo añade una fila a esta tabla con su nombre, una línea de descripción y su estado (🚧 en preparación, ✅ estable, 🗄️ archivado).
+- [Windows x64 (.msi)](https://github.com/xilefvm/JAVA/releases/download/citavex-v1.0.0/CitaVex-1.0.0.msi)
+- [Linux x64 (.deb)](https://github.com/xilefvm/JAVA/releases/download/citavex-v1.0.0/citavex_1.0.0_amd64.deb)
+- [Guía de instalación, uso y desarrollo](CitaVex/README.md)
+- [Publicación y sumas SHA-256](https://github.com/xilefvm/JAVA/releases/tag/citavex-v1.0.0)
 
----
+## Ejecutar desde el código
 
-## 🧰 Stack de referencia
+Para CitaVex necesitas **JDK 27**, **Maven** y una sesión gráfica para abrir la aplicación. Comprueba con `mvn -version` que Maven utiliza el JDK indicado por `JAVA_HOME`.
 
-| Área | Tecnologías |
-|------|-------------|
-| 🧠 **Lenguaje** | Java 21 o superior |
-| ⚙️ **Framework** | Spring Boot · Spring Web MVC · Spring Validation |
-| 🗃️ **Persistencia** | Spring Data JPA · Hibernate · Flyway |
-| 🔐 **Seguridad** | Spring Security · JWT |
-| 🗄️ **Bases de datos** | PostgreSQL · Oracle · H2 (solo pruebas) |
-| 📡 **API** | REST · OpenAPI / Swagger UI |
-| 🧪 **Testing** | JUnit 5 · Mockito · Testcontainers |
-| 🐳 **Infraestructura** | Docker · Docker Compose |
-| 🔧 **Build** | Maven · Gradle |
-
-Cada proyecto declara sus versiones exactas en su `pom.xml`. Esta tabla es el stack de referencia del repositorio, no una lista de obligatorios.
-
----
-
-## 🏗️ Arquitectura
-
-Los proyectos backend siguen una arquitectura por capas:
-
-```text
-Cliente HTTP
-    │
-    ▼
-Controller   →  recibe y valida la petición, devuelve la respuesta
-    │
-    ▼
-Service      →  lógica de negocio
-    │
-    ▼
-Repository   →  acceso a datos (Spring Data JPA / Hibernate)
-    │
-    ▼
-Base de datos
+```bash
+git clone https://github.com/xilefvm/JAVA.git
+cd JAVA/CitaVex
+mvn javafx:run
 ```
 
-Principios comunes:
+Para ejecutar las pruebas desde `CitaVex/`, usa `mvn test`. La suite comprueba reglas de negocio, persistencia, arquitectura y flujos de interfaz con JavaFX. Maven genera los informes en `target/`.
 
-- 🧩 Los controllers no contienen lógica de negocio.
-- 🔄 Los DTO separan la API del modelo de dominio y de las entidades JPA.
-- ⚠️ Los errores se devuelven con un formato único gestionado por un manejador global.
-- 🛠️ La configuración sensible se externaliza en variables de entorno.
+Los futuros proyectos Spring Boot indicarán en su propio README la versión de Java, la configuración, los servicios necesarios y el comando de arranque.
 
----
-
-## 🗂️ Estructura del repositorio
+## Estructura
 
 ```text
 JAVA/
-├── <proyecto>/          # Cada proyecto es independiente
-│   ├── src/
-│   ├── pom.xml
-│   ├── Dockerfile       # Si aplica
-│   └── README.md        # Documentación propia del proyecto
-├── README.md            # Este archivo
-└── LICENSE              # MIT
+├── CitaVex/
+│   ├── docs/       # Capturas y material de documentación
+│   ├── scripts/    # Empaquetado de Windows y Linux
+│   ├── src/        # Aplicación, recursos y pruebas
+│   ├── pom.xml     # Dependencias y compilación Maven
+│   └── README.md   # Guía del proyecto
+├── .gitignore
+└── README.md
 ```
 
----
+En CitaVex, los controladores JavaFX gestionan la interacción, los servicios aplican las reglas de la agenda y los repositorios acceden a SQLite mediante JDBC. Su configuración y datos de negocio se guardan en la carpeta local del usuario. Los archivos generados, las bases locales y las copias se excluyen del control de versiones.
 
-## ✅ Requisitos
+## Contribuir
 
-- ☕ **JDK 17** o superior
-- 📦 **Maven o Gradle**
-- 🐳 **Docker** y **Docker Compose**, para la base de datos y los contenedores
-- 🔑 Un cliente REST para probar la API (Postman, Bruno o `curl`)
+1. Crea una rama desde `main` para el cambio.
+2. Ejecuta las pruebas del proyecto que has modificado y actualiza su documentación si cambia el uso o la configuración.
+3. Escribe un commit descriptivo, por ejemplo `docs: explica la recuperación de copias`.
+4. Abre un pull request indicando el cambio y cómo verificarlo.
 
----
+## Licencia
 
-## ⚡ Inicio rápido
-
-Para CitaVex, consulta la [guía de instalación y desarrollo](./CitaVex/). Los comandos siguientes sirven como referencia para proyectos backend con Spring Boot.
-
-```bash
-# 1. Clonar el repositorio
-git clone https://github.com/xilefvm/JAVA.git
-cd JAVA
-
-# 2. Entrar en el proyecto que quieras ejecutar
-cd <nombre-del-proyecto>
-
-# 3. Levantar la base de datos, si el proyecto la necesita
-docker compose up -d
-
-# 4. Ejecutar la aplicación
-mvn spring-boot:run
-```
-
-Cuando la aplicación arranca, la documentación de la API suele estar en `http://localhost:8080/swagger-ui.html`. Cada proyecto indica en su README la URL y el puerto exactos.
+El repositorio declara la licencia MIT. El archivo con el texto de la licencia está pendiente de incorporarse.
 
 ---
 
-## ⚙️ Configuración
-
-Cada proyecto usa variables de entorno para los datos sensibles. Nunca se suben credenciales al repositorio.
-
-| Variable | Descripción | Ejemplo |
-|----------|-------------|---------|
-| `DB_URL` | URL de la base de datos | `jdbc:postgresql://localhost:5432/app` |
-| `DB_USER` | Usuario de la base de datos | `app` |
-| `DB_PASSWORD` | Contraseña de la base de datos | `********` |
-| `SERVER_PORT` | Puerto de la aplicación | `8080` |
-
-Copia `.env.example` a `.env` en cada proyecto y rellena los valores. El archivo `.env` está excluido en `.gitignore`.
-
----
-
-## 🧪 Calidad y pruebas
-
-```bash
-mvn test          # Tests unitarios
-mvn verify        # Tests unitarios e integración
-```
-
-Los tests de integración usan Testcontainers, así que requieren Docker en ejecución.
-
-Antes de abrir un Pull Request, comprueba que:
-
-- ✅ `mvn verify` termina sin errores.
-- 📏 El código sigue el estilo del proyecto.
-- 📝 Los cambios en la API están reflejados en la documentación.
-
----
-
-## 📐 Convenciones
-
-- **Commits**: formato [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/), por ejemplo `feat: añade endpoint de usuarios`.
-- **Ramas**: `feature/<descripción>`, `fix/<descripción>`, `docs/<descripción>`.
-- **Código**: nombres en inglés, comentarios en español cuando aporten contexto.
-- **Versiones**: [SemVer](https://semver.org/lang/es/) por proyecto.
-
----
-
-## 🤝 Contribuir
-
-1. 🍴 Haz un fork del repositorio.
-2. 🌿 Crea una rama desde `main`: `git checkout -b feature/mi-cambio`.
-3. ✅ Ejecuta `mvn verify`.
-4. 💾 Haz commit siguiendo las convenciones.
-5. 🚀 Abre un Pull Request con una descripción clara del cambio y cómo probarlo.
-
----
-
-## 📄 Licencia
-
-Distribuido bajo la **Licencia MIT**. Consulta el archivo [LICENSE](./LICENSE) para más detalles.
-
----
-
-<sub>Mantenido por **Fèlix** · Hecho con ☕ y Spring Boot.</sub>
+Mantenido por **Fèlix**.
