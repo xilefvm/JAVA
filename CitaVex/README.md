@@ -4,16 +4,12 @@
 
 <p><strong>Tu agenda, tus clientes y tu equipo en una sola aplicación de escritorio.</strong></p>
 
-<p>Organiza el día por profesional o puesto, encuentra huecos para cada servicio y consulta el historial de cada cliente.</p>
-
 <p>
   <a href="https://github.com/xilefvm/JAVA/releases/download/citavex-v1.0.0/CitaVex-1.0.0.msi"><img alt="Descargar para Windows x64, MSI" src="https://img.shields.io/badge/Windows_x64-Descargar_MSI-3730A3?style=for-the-badge"></a>
   <a href="https://github.com/xilefvm/JAVA/releases/download/citavex-v1.0.0/citavex_1.0.0_amd64.deb"><img alt="Descargar para Linux x64, DEB" src="https://img.shields.io/badge/Linux_x64-Descargar_DEB-0F766E?style=for-the-badge"></a>
 </p>
 
-<p><a href="https://github.com/xilefvm/JAVA/releases/tag/citavex-v1.0.0">Versión 1.0.0 y sumas SHA-256</a> · Java incluido · SQLite local</p>
-
-<p><a href="#instalar-citavex">Instalación</a> · <a href="#primer-uso">Primer uso</a> · <a href="#guía-de-la-agenda">Agenda</a> · <a href="#datos-y-copias-de-seguridad">Copias y recuperación</a> · <a href="#desarrollo">Desarrollo</a></p>
+<p>Versión 1.0.0 · Java incluido · SQLite local</p>
 
 </div>
 
@@ -47,8 +43,10 @@ Cada instalador incluye el entorno Java que necesita CitaVex. Puedes usarlo en u
 
 | Sistema | Instalador | Cómo abrirlo |
 | --- | --- | --- |
-| Windows x64 | [`CitaVex-1.0.0.msi`](https://github.com/xilefvm/JAVA/releases/download/citavex-v1.0.0/CitaVex-1.0.0.msi) | Sigue el asistente y abre **CitaVex** desde Inicio. La instalación es por usuario. |
-| Linux x64 | [`citavex_1.0.0_amd64.deb`](https://github.com/xilefvm/JAVA/releases/download/citavex-v1.0.0/citavex_1.0.0_amd64.deb) | Usa el instalador de paquetes de tu sistema o ejecuta `sudo apt install ./citavex_1.0.0_amd64.deb` desde la carpeta de descarga. Paquete verificado en Ubuntu 24.04. |
+| Windows x64 | `CitaVex-1.0.0.msi` | Sigue el asistente y abre **CitaVex** desde Inicio. La instalación es por usuario. |
+| Linux x64 | `citavex_1.0.0_amd64.deb` | Usa el instalador de paquetes de tu sistema o ejecuta `sudo apt install ./citavex_1.0.0_amd64.deb` desde la carpeta de descarga. Paquete verificado en Ubuntu 24.04. |
+
+Puedes consultar las sumas SHA-256 en la [publicación de CitaVex 1.0.0](https://github.com/xilefvm/JAVA/releases/tag/citavex-v1.0.0).
 
 Si ya usabas CitaVex con la misma cuenta del sistema, seguirá abriendo los datos de la carpeta `.citavex` de tu perfil. Si lo abres por primera vez, completa el asistente de bienvenida.
 
