@@ -13,7 +13,7 @@ Colección de **proyectos Java sin frontend web independiente**. Cada proyecto r
 <table>
   <tr>
     <td width="33%"><strong>🖥️ Escritorio</strong><br>JavaFX para aplicaciones de escritorio.</td>
-    <td width="33%"><strong>⚙️ Backend</strong><br>Spring Boot para servicios y API.</td>
+    <td width="33%"><strong>⚙️ Backend</strong><br>Spring Boot para servicios y API.<br>PostgreSQL, Hibernate y JDBC para persistencia.</td>
     <td width="33%"><strong>🧪 Compilación y pruebas</strong><br>Maven o Gradle para compilar y JUnit para probar.</td>
   </tr>
 </table>
